@@ -1,0 +1,44 @@
+﻿@page
+@model shualeduri2web.Pages.StatsModel
+
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<h1>Library Statistics</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Total Books</h5>
+        <h2>@Model.TotalBooks</h2>
+
+        <h5>Average Price</h5>
+        <h2>@Model.AveragePrice.ToString("F2")</h2>
+
+        <h5>Oldest Book</h5>
+        <p>@Model.OldestBook</p>
+
+        <h5>Newest Book</h5>
+        <p>@Model.NewestBook</p>
+    </div>
+</div>
+
+<h3>Books by Author</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Author</th>
+            <th>Book Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var author in Model.BooksByAuthor)
+        {
+            <tr>
+                <td>@author.Author</td>
+                <td>@author.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>

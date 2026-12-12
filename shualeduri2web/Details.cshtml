@@ -1,0 +1,20 @@
+﻿@model shualeduri2web.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>Book Details</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h3>@Model.Title</h3>
+
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Author:</strong> @Model.Author</p>
+        <p><strong>Year:</strong> @Model.Year</p>
+        <p><strong>Price:</strong> @Model.Price.ToString("F2")</p>
+
+        <a asp-action="Index" class="btn btn-secondary">Back to Books</a>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@model IEnumerable<shualeduri2web.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h1>Books</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<form asp-controller="Books" asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="search" value="@ViewBag.Search"
+           placeholder="Search by title or author..." class="form-control" />
+
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Clear</a>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Year</td>
+                <td>@book.Price.ToString("F2")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@book.Id"
+                       class="btn btn-info btn-sm">Details</a>
+
+                    <form asp-action="Delete" asp-route-id="@book.Id"
+                          method="post" style="display:inline">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
